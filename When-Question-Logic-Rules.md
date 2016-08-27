@@ -23,13 +23,13 @@ The goal here is to find the sentence (or mini-sentence) that has the answer in 
 3. If question contains lemmas of terms "last", "final", "finish", "conclude", "complete"  
 
 ## Attached to Date Examples  
-In a sentence, you may find multiple dates. We will give additional weighting if the date is "attached" to the root verb. 
+In a sentence, you may find multiple dates. We will give additional weighting if the date is "linked" to the root verb. 
 
 **Example 1:** 
 Question Sentence: When did Bob eat pizza?  
 Question Relations: Subj=Bob, rVerb eat, Dobj=pizza  
 Answer Sentence: Bob ate pizza on January 3rd, 2012.   
-Answer Relations: Subj=Bob, rVerb=ate, Dobj=pizza   
+Answer Relations: Subj=Bob, rVerb=ate, Dobj=pizza   ("on January 3rd, 2012." is a prep phrase that needs to be inspected)
 Stanford Dependency: Date points to rVerb: nmod:tmod ( ate-2 , 3rd-6 )  ;; temporal modifier
 Google Dependency: 1. Find the tmod. 2. tmod points --> POBJ 3.  The POBJ points --> PP 4. Find the verb that the preposition depends on. 5. If that verb matches the rVerb of the question sentence, it's right. 
 
@@ -42,4 +42,9 @@ Answer Relations: Subj=Bob, rVerb=devoured, Dobj=pizza
 Stanford Dependency: Date points to rVerb: nmod:tmod ( devoured-2 , 3rd-7 )    
 Google Dependency: 1. Find the tmod. 2. tmod points --> POBJ 3.  The POBJ points --> PP 4. Find the verb that the preposition depends on. 5. If that verb matches the rVerb of the question sentence, it's right.   
 
+**Example 3:**  
+Answer Sentence: Bob devoured the pizza on January 3rd. 
+Stanford Dependency: case ( January-6 , on-5 ), nmod ( ate-2 , January-6 ), amod ( January-6 , 3rd-7 ), note that the Stanford NER identifies the date-words; if the nmod in the 
 
+**Example 4:**  
+Answer Sentence: Bob devoured the pizza in January. 
