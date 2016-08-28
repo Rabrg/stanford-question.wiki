@@ -43,8 +43,11 @@ Stanford Dependency: Date points to rVerb: nmod:tmod ( devoured-2 , 3rd-7 )
 Google Dependency: 1. Find the tmod. 2. tmod points --> POBJ 3.  The POBJ points --> PP 4. Find the verb that the preposition depends on. 5. If that verb matches the rVerb of the question sentence, it's right.   
 
 **Example 3:**  
-Answer Sentence: Bob devoured the pizza on January 3rd. 
-Stanford Dependency: case ( January-6 , on-5 ), nmod ( ate-2 , January-6 ), amod ( January-6 , 3rd-7 ), note that the Stanford NER identifies the date-words; if the nmod in the 
+Answer Sentence: Bob ate the pizza on January 3rd. 
+Stanford Dependency: case ( January-6 , on-5 ), nmod ( ate-2 , January-6 ), amod ( January-6 , 3rd-7 ), note that the Stanford NER identifies the date-words; see if the nmod in the date-words point at the root verb.  
+Google Dependency: 1. Find the POBJ inside of the preposition that aligns with date-words. 2. See if it points at the root verb. 
 
 **Example 4:**  
 Answer Sentence: Bob devoured the pizza in January. 
+Stanford Dependency: (there's no POBJ in this example), instead: case ( January-6 , in-5 ), nmod ( devoured-2 , January-6 )  
+
