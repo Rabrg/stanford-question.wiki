@@ -29,7 +29,7 @@ In a sentence, you may find multiple dates. We will give additional weighting if
 Question Sentence: When did Bob eat pizza?  
 Question Relations: Subj=Bob, rVerb eat, Dobj=pizza  
 Answer Sentence: Bob ate pizza on January 3rd, 2012.   
-Answer Relations: Subj=Bob, rVerb=ate, Dobj=pizza   ("on January 3rd, 2012." is a prep phrase that needs to be inspected)
+Answer Relations: Subj=Bob, rVerb=ate, Dobj=pizza   ("on January 3rd, 2012." is a prep phrase that needs to be inspected)  
 Stanford Dependency: Date points to rVerb: nmod:tmod ( ate-2 , 3rd-6 )  ;; temporal modifier
 Google Dependency: 1. Find the tmod. 2. tmod points --> POBJ 3.  The POBJ points --> PP 4. Find the verb that the preposition depends on. 5. If that verb matches the rVerb of the question sentence, it's right. 
 
